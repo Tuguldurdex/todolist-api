@@ -14,15 +14,24 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async register(email: string, password: string) {
-    const existing = await this.usersService.findByEmail(email);
-    if (existing) {
+  async register(username: string, email: string, password: string) {
+    const existingEmail = await this.usersService.findByEmail(email);
+    if (existingEmail) {
       throw new ConflictException('Энэ email бүртгэлтэй байна');
+    }
+
+    const existingUsername = await this.usersService.findByUsername(username);
+    if (existingUsername) {
+      throw new ConflictException('Энэ хэрэглэгчийн нэр бүртгэлтэй байна');
     }
 
     const hashedPassword = await argon2.hash(password);
 
-    const user = await this.usersService.create(email, hashedPassword);
+    const user = await this.usersService.create(
+      username,
+      email,
+      hashedPassword,
+    );
 
     return { message: 'Бүртгэл амжилттай', userId: user.id };
   }
@@ -41,6 +50,7 @@ export class AuthService {
     const token = await this.jwtService.signAsync({
       sub: user.id,
       email: user.email,
+      username: user.username,
     });
 
     return { access_token: token };

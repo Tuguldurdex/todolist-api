@@ -1,15 +1,28 @@
 # Research things
-- [ ] SOLID
-- [ ] Dependency Injection concept
-- [ ] [Design pattern](https://refactoring.guru/)
-- [ ] PostgreSQL (CRUD)
-- [ ] Async, await
-- [ ] JWT (Json Web Token), OAuth2
-- [ ] Argon2 Hash
-- [ ] Hash, Encrypt, Encode
+- [x] SOLID 
+- [x] Dependency Injection concept
+- [x] [Design pattern](https://refactoring.guru/)
+- [x] PostgreSQL (CRUD)
+- [x] Async, await
+- [x] JWT (Json Web Token), OAuth2
+- [x] Argon2 Hash
+- [x] Hash, Encrypt, Encode
 
 # Todolist
-- [ ] User login, registration (Authentication)
-- [ ] Todolist per user
-- [ ] Todolist CRUD
-- [ ] Frontend api integration<!--  -->
+- [x] User login, registration (Authentication)
+- [x] Todolist per user
+- [x] Todolist CRUD
+- [x] Frontend api integration
+- [ ] Do live chat (Socket Protocol)
+    - [ ] Create room
+    - [ ] Room join
+    - [ ] Leave room
+    - [ ] Chat with room
+
+# Things to research
+- [ ] Conventional branch naming, commit naming
+- [ ] Workflow, DAG (n8n, temporal)
+- [ ] Event driven
+- [ ] Redis, Rabbitmq (DB, use case)
+- [ ] Docker (containerization)
+- [ ] CI/CD

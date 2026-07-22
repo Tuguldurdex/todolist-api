@@ -10,8 +10,13 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
-  async create(email: string, hashedPassword: string): Promise<User> {
+  async create(
+    username: string,
+    email: string,
+    hashedPassword: string,
+  ): Promise<User> {
     const user = this.usersRepository.create({
+      username,
       email,
       password: hashedPassword,
     });
@@ -20,5 +25,9 @@ export class UsersService {
 
   async findByEmail(email: string): Promise<User | null> {
     return this.usersRepository.findOne({ where: { email } });
+  }
+
+  async findByUsername(username: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { username } });
   }
 }

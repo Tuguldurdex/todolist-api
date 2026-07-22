@@ -6,6 +6,7 @@ import { ConfigService } from '@nestjs/config';
 export type JwtPayload = {
   sub: number;
   email: string;
+  username: string;
 };
 
 @Injectable()
@@ -21,6 +22,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     return {
       sub: payload.sub,
       email: payload.email,
+      username: payload.username,
     };
   }
 }
